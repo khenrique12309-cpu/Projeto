@@ -21,6 +21,8 @@ public class DayNightCycle : MonoBehaviour
     private Material skyboxInstancia;
 
     public float AnguloAtual { get; private set; }
+    public bool EstaDeNoite;
+
 
     void Start()
     {
@@ -30,6 +32,9 @@ public class DayNightCycle : MonoBehaviour
             RenderSettings.skybox = skyboxInstancia;
         }
     }
+
+
+
 
     void Update()
     {
@@ -102,4 +107,13 @@ public class DayNightCycle : MonoBehaviour
             skyboxInstancia.SetFloat("_Exposure", exposicao);
         }
     }
+
+    public void AvancarParaManha()
+    {
+        tempo = duracaoDoDia * 0.125f;
+        EstaDeNoite = false;
+
+    }
+
+
 }
